@@ -1,0 +1,6 @@
+{
+  "name": "Maison K — Catalogue Mode & Commande WhatsApp",
+  "description": "Catalogue numérique haute confection contemporaine et prêt-à-porter Maison K avec commande directe WhatsApp et espace d'administration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

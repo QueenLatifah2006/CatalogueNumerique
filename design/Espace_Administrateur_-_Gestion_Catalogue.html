@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-secondary-fixed-variant": "#005322", "on-error-container": "#93000a", "primary": "#9f3c16", "inverse-on-surface": "#f3f0f4", "on-surface": "#1b1b1e", "on-tertiary-fixed-variant": "#6e3900", "on-secondary-fixed": "#002109", "on-tertiary-fixed": "#2f1500", "surface-container-highest": "#e4e1e6", "outline-variant": "#dec0b7", "error-container": "#ffdad6", "on-surface-variant": "#57423b", "on-tertiary": "#ffffff", "surface-variant": "#e4e1e6", "secondary": "#006d2f", "secondary-fixed": "#66ff8e", "tertiary": "#8d4b00", "inverse-primary": "#ffb59c", "on-error": "#ffffff", "background": "#fbf8fc", "surface-tint": "#a23e18", "secondary-container": "#5dfd8a", "surface-bright": "#fbf8fc", "surface-container-low": "#f6f2f7", "on-background": "#1b1b1e", "primary-container": "#bf542c", "surface-dim": "#dcd9dd", "on-primary-container": "#fffbff", "secondary-fixed-dim": "#3de273", "on-secondary": "#ffffff", "on-primary": "#ffffff", "surface-container": "#f0edf1", "surface": "#fbf8fc", "on-primary-fixed-variant": "#822801", "error": "#ba1a1a", "on-tertiary-container": "#fffbff", "primary-fixed-dim": "#ffb59c", "surface-container-lowest": "#ffffff", "inverse-surface": "#303033", "on-primary-fixed": "#390c00", "outline": "#8a726a", "tertiary-fixed-dim": "#ffb77d", "tertiary-fixed": "#ffdcc3", "primary-fixed": "#ffdbcf", "surface-container-high": "#eae7eb", "on-secondary-container": "#007232", "tertiary-container": "#b15f00" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-md": "1rem", "space-lg": "1.5rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "space-xl": "2rem", "margin-desktop": "2rem", "margin": "1rem", "gutter": "1rem", "gutter-desktop": "1.5rem" }, "fontFamily": { "headline-xl-mobile": ["Plus Jakarta Sans"], "body-md": ["Inter"], "headline-md": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "label-sm": ["Inter"], "body-lg": ["Inter"], "currency-display": ["Plus Jakarta Sans"], "label-lg": ["Inter"], "label-md": ["Inter"], "headline-sm": ["Plus Jakarta Sans"], "body-sm": ["Inter"] }, "fontSize": { "headline-xl-mobile": ["1.75rem", { "lineHeight": "2.125rem", "letterSpacing": "-0.015em", "fontWeight": "700" }], "body-md": ["0.875rem", { "lineHeight": "1.25rem", "fontWeight": "400" }], "headline-md": ["1.25rem", { "lineHeight": "1.625rem", "fontWeight": "600" }], "headline-xl": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-lg": ["1.5rem", { "lineHeight": "1.875rem", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-sm": ["0.6875rem", { "lineHeight": "0.875rem", "letterSpacing": "0.04em", "fontWeight": "600" }], "body-lg": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "400" }], "currency-display": ["1.25rem", { "lineHeight": "1.5rem", "letterSpacing": "-0.01em", "fontWeight": "700" }], "label-lg": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "600" }], "label-md": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "600" }], "headline-sm": ["1.125rem", { "lineHeight": "1.5rem", "fontWeight": "600" }], "body-sm": ["0.75rem", { "lineHeight": "1rem", "fontWeight": "400" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="Maison K Boutique Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrC7oyri7mBopvWBQ2nC_zv-DRql5SdqVP3nmTZQxpSUhvyye0NAdxOgdCONHe0IzvQ-Fz3JgrDdlyfqZ1vEJVVm1LLVTOUI1NGZUyybL9gljux0L98aRg38VvZsVnlBC1fN4mWeuwR2B8Whound-nVdROwfRmN4AuhSSpKvTZEJaD3kjIvgocd8a7iAbjYofBcCu0osANxLp-YtCJPmYQ__S5BLx3QcmalccRdzsSW8"/><div class="flex flex-col"><div class="flex items-center gap-1.5"><span class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface uppercase">Maison K</span><span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-secondary-container/30 text-secondary font-label-sm text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>En direct</span></div><span class="font-label-sm text-label-sm text-on-surface-variant truncate">Espace Admin</span></div></div><div class="flex items-center gap-space-xs"><button aria-label="Rechercher dans le catalogue" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-on-surface hover:text-primary transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">search</span></button><a aria-label="Contact WhatsApp direct" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-[#25D366] text-white hover:opacity-90 transition-opacity" href="https://wa.me/" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[20px]">chat</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 ml-1"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-20 bg-surface min-h-screen"><div class="flex flex-col w-full pb-10">
+<!-- Bannière Alerte Synchronisation & Session Admin -->
+<section class="px-margin pt-space-sm pb-space-xs flex flex-col gap-space-sm">
+<!-- Profil & Sécurité Store Header -->
+<div class="flex items-center justify-between bg-surface-container-low p-space-sm rounded-xl shadow-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="relative shrink-0">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-headline-sm text-headline-sm font-bold shadow-sm">
+            AD
+          </div>
+<span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-secondary ring-2 ring-surface"></span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface truncate">Mme Kadidiatou</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-full bg-primary/10 text-primary uppercase font-bold">Admin</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Sync Cloud en direct</span>
+<span class="text-outline text-[10px]">•</span>
+<span class="text-outline truncate">Boutique Dakar</span>
+</div>
+</div>
+</div>
+<button aria-label="Paramètres Boutique" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-surface-container hover:bg-surface-container-high text-on-surface transition-transform active:scale-95 shadow-sm" onclick="document.getElementById('settings-sheet').classList.toggle('hidden')" type="button">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</button>
+</div>
+<!-- Tiroir Réglages Express (Togglable) -->
+<div class="hidden bg-surface-container-highest/60 backdrop-blur-md rounded-xl p-space-sm flex flex-col gap-space-xs shadow-inner" id="settings-sheet">
+<div class="flex items-center justify-between text-on-surface-variant font-label-md text-label-md pb-1">
+<span class="font-semibold text-on-surface">Configuration Commerciale</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">WhatsApp Validé • FCFA</span>
+</div>
+<div class="grid grid-cols-2 gap-2 text-on-surface">
+<div class="flex items-center gap-2 p-2 bg-surface-container-lowest rounded-lg shadow-sm">
+<span class="material-symbols-outlined text-[#25D366] text-[18px]">chat</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Liaison Vente</span>
+<span class="font-label-md text-label-md font-semibold truncate">+221 77 412 88 90</span>
+</div>
+</div>
+<div class="flex items-center gap-2 p-2 bg-surface-container-lowest rounded-lg shadow-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">payments</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Devise Active</span>
+<span class="font-label-md text-label-md font-semibold">FCFA (XOF)</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section Indicateurs Clés d'Inventaire (RG01 - RG12) -->
+<section class="px-margin py-space-xs">
+<div class="flex items-center justify-between mb-space-xs">
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">État du Catalogue</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Reflet temps réel</span>
+</div>
+<div class="grid grid-cols-4 gap-2">
+<!-- Total Global -->
+<div class="col-span-4 bg-gradient-to-r from-surface-container-high to-surface-container p-space-sm rounded-xl flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">inventory_2</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant">Total Pièces en Stock</span>
+<span class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight">64 articles</span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-lowest px-2 py-1 rounded-full shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">100% à jour</span>
+</div>
+</div>
+<!-- Publiés -->
+<div class="bg-surface-container-low p-2.5 rounded-xl flex flex-col gap-1 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="material-symbols-outlined text-secondary text-[16px]">visibility</span>
+</div>
+<span class="font-headline-md text-headline-md font-bold text-on-surface">58</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">Publiés</span>
+</div>
+<!-- Disponibles -->
+<div class="bg-surface-container-low p-2.5 rounded-xl flex flex-col gap-1 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="w-2 h-2 rounded-full bg-[#15803D]"></span>
+<span class="material-symbols-outlined text-[#15803D] text-[16px]">check_circle</span>
+</div>
+<span class="font-headline-md text-headline-md font-bold text-on-surface">51</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">Disponibles</span>
+</div>
+<!-- Épuisés -->
+<div class="bg-surface-container-low p-2.5 rounded-xl flex flex-col gap-1 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="material-symbols-outlined text-tertiary text-[16px]">warning</span>
+</div>
+<span class="font-headline-md text-headline-md font-bold text-on-surface">7</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">Épuisés</span>
+</div>
+<!-- Brouillons / Masqués -->
+<div class="bg-surface-container-low p-2.5 rounded-xl flex flex-col gap-1 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span class="material-symbols-outlined text-outline text-[16px]">edit_note</span>
+</div>
+<span class="font-headline-md text-headline-md font-bold text-on-surface">6</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">Brouillons</span>
+</div>
+</div>
+</section>
+<!-- Grand Bouton d'Action Créative (RG01) -->
+<section class="px-margin py-space-sm">
+<button class="w-full min-h-[50px] bg-primary text-on-primary rounded-xl flex items-center justify-center gap-space-sm font-label-lg text-label-lg font-bold shadow-md shadow-primary/20 active:scale-[0.98] transition-all" onclick="alert('Ouverture formulaire RG01 : Photo, Titre, Prix FCFA et Tailles obligatoires')" type="button">
+<span class="material-symbols-outlined text-[22px]">add_circle</span>
+<span>+ Ajouter un article au catalogue</span>
+</button>
+</section>
+<!-- Moteur de Recherche Interne & Filtres Onglets -->
+<section class="px-margin flex flex-col gap-space-sm">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full h-12 pl-10 pr-10 bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md rounded-xl focus:outline-none focus:bg-surface-container-lowest focus:shadow-sm" placeholder="Rechercher par nom, réf (ex: ROB-001)..." type="search"/>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-outline hover:text-primary" type="button">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+</button>
+</div>
+<!-- Scroll horizontal des statuts de filtre -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+<button class="shrink-0 px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label-md text-label-md font-bold shadow-sm" type="button">
+        Tous (64)
+      </button>
+<button class="shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md font-medium transition-colors" type="button">
+        Publiés (58)
+      </button>
+<button class="shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md font-medium transition-colors" type="button">
+        Disponibles (51)
+      </button>
+<button class="shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md font-medium transition-colors" type="button">
+        Épuisés (7)
+      </button>
+<button class="shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md font-medium transition-colors" type="button">
+        Brouillons (4)
+      </button>
+<button class="shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md font-medium transition-colors" type="button">
+        Archivés (2)
+      </button>
+</div>
+</section>
+<!-- Bannière Raccourci Commutateur Rush WhatsApp -->
+<section class="px-margin pt-space-xs">
+<div class="bg-amber-500/10 rounded-xl p-space-sm flex items-center justify-between gap-space-sm shadow-sm">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-tertiary text-[20px] shrink-0">bolt</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-bold text-tertiary">Rush Vente WhatsApp</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">Basculez un article en rupture en 1 clic</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm bg-tertiary text-on-tertiary px-2 py-0.5 rounded-full font-bold">Actif</span>
+</div>
+</section>
+<!-- Liste des Articles Admin avec Actions Directes -->
+<section class="px-margin py-space-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Articles Récents</span>
+<span class="font-label-sm text-label-sm text-primary font-medium">Trier par date ↓</span>
+</div>
+<!-- Carte 1 : Robe Fleurie Saphir (Publié + Disponible) -->
+<article class="bg-surface-container-lowest rounded-xl p-space-sm flex flex-col gap-space-sm shadow-sm">
+<div class="flex gap-space-sm">
+<div class="relative w-20 h-24 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Élégante robe fleurie en crêpe de soie bleu saphir et motifs or pour femme, silhouette couture africaine contemporaine, lumière studio douce et professionnelle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZ6x2jZ6lERS4OZy2W66I0mMrVX5LuPA9iIuqOlpOidQxagYZkGGScPm5_3p5nxtyHBDVT-8pT0fjqM7dZqwcR3iledgEh0ti-EkBYd9kf3XEnUlVcAXqeIaFm83lBUhHHvgrHAFiWpQ50Eow6AyGvY8UzzP2cRXbp23bwReTHJ_tWZDsFS1NgCJWUap-4OAQu8A-1Ikf1CYdzc3F6KB17-dDukcfRdRwO8elrWrg"/>
+<span class="absolute top-1 left-1 bg-surface/90 backdrop-blur-sm px-1 rounded font-label-sm text-[10px] font-bold text-on-surface">ROB-001</span>
+</div>
+<div class="flex flex-col justify-between flex-1 min-w-0">
+<div class="flex flex-col">
+<div class="flex items-start justify-between gap-1">
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface truncate">Robe Fleurie Saphir</h3>
+<button aria-label="Menu d'options" class="w-7 h-7 flex items-center justify-center text-outline hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Badges doubles -->
+<div class="flex flex-wrap items-center gap-1.5 mt-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container/40 text-secondary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Publié
+            </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span> Disponible
+            </span>
+</div>
+</div>
+</div>
+<!-- Ligne d'actions rapides & commutateur d'urgence 1-clic -->
+<div class="pt-2 flex items-center justify-between gap-2 bg-surface-container-low/40 p-2 rounded-lg">
+<div class="flex items-center gap-1">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md font-semibold hover:bg-surface-container-high transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span> Modifier
+          </button>
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-container text-on-surface-variant font-label-md text-label-md hover:text-error transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility_off</span> Masquer
+          </button>
+</div>
+<!-- 1-Clic Rupture express WhatsApp -->
+<button class="px-2.5 py-1.5 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-bold flex items-center gap-1 active:scale-95 transition-all" onclick="this.classList.toggle('bg-tertiary'); this.classList.toggle('text-on-tertiary')" title="Cliquer pour basculer instantanément en Épuisé" type="button">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+<span>Rupture ?</span>
+</button>
+</div>
+</article>
+<!-- Carte 2 : Combinaison Palma Wax (Publié + Épuisé) -->
+<article class="bg-surface-container-lowest rounded-xl p-space-sm flex flex-col gap-space-sm shadow-sm">
+<div class="flex gap-space-sm">
+<div class="relative w-20 h-24 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Combinaison pantalon tailleur confectionnée en tissu wax traditionnel aux motifs géométriques ocre et émeraude, posée sur fond neutre studio mode" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3Sjag9NcN66sG4e7CmvI9s1FIztnaXqABxeHCgQ9JM6GbqgU-TiKqvHr-HQ6W_v3om441Ypu3_EJSXCkZjB73w6-RE7MNeVvToLDRmdUDzWtsV9IRqblNSG6QcINbd3MIurVgvN6uUDizPgiAguAg3RcMYRvgRFCzwas3jfaecIVm0QeE9spdHB5SCqxYEF541G5RaqC8p-W-nYfMQVZwxeRIXOZCZPwkbOLd-J8"/>
+<span class="absolute top-1 left-1 bg-surface/90 backdrop-blur-sm px-1 rounded font-label-sm text-[10px] font-bold text-on-surface">CMB-118</span>
+</div>
+<div class="flex flex-col justify-between flex-1 min-w-0">
+<div class="flex flex-col">
+<div class="flex items-start justify-between gap-1">
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface truncate">Combinaison Palma Wax</h3>
+<button aria-label="Menu d'options" class="w-7 h-7 flex items-center justify-center text-outline hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-1.5 mt-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container/40 text-secondary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Publié
+            </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span> Épuisé
+            </span>
+</div>
+</div>
+</div>
+<div class="pt-2 flex items-center justify-between gap-2 bg-surface-container-low/40 p-2 rounded-lg">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md font-semibold hover:bg-surface-container-high transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span> Modifier
+        </button>
+<button class="flex-1 py-1.5 rounded-lg bg-secondary text-on-secondary font-label-md text-label-md font-bold flex items-center justify-center gap-1 shadow-sm active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">add_shopping_cart</span>
+<span>Réapprovisionner</span>
+</button>
+</div>
+</article>
+<!-- Carte 3 : Veste Saharienne Lin (Brouillon RG01) -->
+<article class="bg-surface-container-lowest rounded-xl p-space-sm flex flex-col gap-space-sm shadow-sm">
+<div class="flex gap-space-sm">
+<div class="relative w-20 h-24 rounded-lg overflow-hidden shrink-0 bg-surface-container-high flex items-center justify-center">
+<img class="w-full h-full object-cover opacity-80" data-alt="Veste saharienne légère en lin naturel écru, coupe moderne cintrée avec boutons en bois, photographie d'atelier de couture chic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjgZWowl-eoqEIrIdaLsnP4PSsMwMihIPsm4SQm8iszlSIGle9U6DYL5Ytz1K09UktWGw4gm-n_MQ2Z_K_-5lzth5MKF1tMRc0_NYSTQv3ZIjP2q3xOOk2pjhqtCsw6iR4AhHDQww0KaBK29MaTbRGo-7HYAcBFewN_MJ00fRcHT3VHB2BuCRTUbIF94Fi_LIxF5e0GeFBETdijuDIKMV-IhUL8h4ewDY08T1kimg"/>
+<span class="absolute top-1 left-1 bg-surface/90 backdrop-blur-sm px-1 rounded font-label-sm text-[10px] font-bold text-on-surface">VST-003</span>
+<span class="absolute bottom-1 right-1 bg-tertiary-container text-on-tertiary-container px-1 py-0.5 rounded font-label-sm text-[9px] font-bold">RG01</span>
+</div>
+<div class="flex flex-col justify-between flex-1 min-w-0">
+<div class="flex flex-col">
+<div class="flex items-start justify-between gap-1">
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface truncate">Veste Saharienne Lin</h3>
+<button aria-label="Menu d'options" class="w-7 h-7 flex items-center justify-center text-outline hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Brouillon (Incomplet)
+            </span>
+</div>
+</div>
+</div>
+<!-- Alerte de validation de publication (RG01) -->
+<div class="p-2 rounded-lg bg-surface-container flex items-center justify-between gap-2">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-label-sm text-label-sm truncate">
+<span class="material-symbols-outlined text-outline text-[16px]">info</span>
+<span class="truncate">Guide des tailles manquant</span>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-bold flex items-center gap-1 shadow-sm active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">publish</span>
+<span>Compléter &amp; Publier</span>
+</button>
+</div>
+</article>
+<!-- Carte 4 : Tunique Broderie Or (Archivé avec compte à rebours de restauration) -->
+<article class="bg-surface-container-low rounded-xl p-space-sm flex flex-col gap-space-sm opacity-90 shadow-sm">
+<div class="flex gap-space-sm">
+<div class="relative w-20 h-24 rounded-lg overflow-hidden shrink-0 bg-surface-container grayscale">
+<img class="w-full h-full object-cover" data-alt="Tunique de fête africaine brodée de fils dorés scintillants sur basin riche blanc, modèle d'exception luxe posé en showroom" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoGYRkGTNVmwFAo4fMWtJLsdXcGmMwT8yAQxki4waaj_GS7WcjvKwEaIxrNdzEqOjyq2R2f-X769anW3VAqVeGw6Gz2UmdSVryZwA4MsRE6YbXL2eJo9apoR8uhYmEH8XNE1vTjJ25zghRrWHywqA7sSAFZLJz5171-gc5H-Riq5-53LaPJ8-JhSwSndnpjAKzAyQ_zDgZp5iy4eFfbcZUthG7rrwt2wYROjMOl7g"/>
+<span class="absolute top-1 left-1 bg-surface/90 backdrop-blur-sm px-1 rounded font-label-sm text-[10px] font-bold text-on-surface">TUN-089</span>
+</div>
+<div class="flex flex-col justify-between flex-1 min-w-0">
+<div class="flex flex-col">
+<div class="flex items-start justify-between gap-1">
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface line-through truncate">Tunique Broderie Or</h3>
+<span class="material-symbols-outlined text-outline text-[18px]">archive</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 mt-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span> Archivé
+            </span>
+<span class="font-label-sm text-label-sm text-error font-medium">30 j restants</span>
+</div>
+</div>
+</div>
+<div class="pt-1 flex items-center justify-between gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Archivé le 12 Mai</span>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-highest text-on-surface font-label-md text-label-md font-bold flex items-center gap-1 hover:bg-surface-container-low active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">restore_from_trash</span>
+<span>Restaurer l'article</span>
+</button>
+</div>
+</article>
+</section>
+<!-- Journal Récent d'Audit & Traçabilité (RG06 / Section 6.2) -->
+<section class="px-margin pt-space-xs">
+<div class="bg-surface-container-low p-space-sm rounded-xl flex flex-col gap-2 shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-on-surface font-label-md text-label-md font-bold">
+<span class="material-symbols-outlined text-primary text-[18px]">history_edu</span>
+<span>Journal d'audit (RG06)</span>
+</div>
+<a class="font-label-sm text-label-sm text-primary font-semibold hover:underline" href="#">Voir l'historique</a>
+</div>
+<div class="flex items-start gap-2 bg-surface-container-lowest p-2 rounded-lg text-on-surface-variant font-label-sm text-label-sm shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary mt-1 shrink-0"></span>
+<div class="flex flex-col min-w-0">
+<span class="text-on-surface font-medium">Dernière action : Publication <strong class="text-primary">ROB-001</strong></span>
+<span class="text-outline">Effectuée par Admin Principal à 14h22 • Réf IP 154.124.xx</span>
+</div>
+</div>
+</div>
+</section>
+</div></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/85 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.05)]" data-active-classes="text-primary font-semibold"><div class="flex items-center justify-around h-20 px-space-xs"><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] px-space-xs text-on-surface-variant transition-colors" data-path="catalogue" href="#"><span class="material-symbols-outlined text-[24px]">storefront</span><span class="font-label-md text-label-md mt-0.5">Catalogue</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] px-space-xs text-on-surface-variant transition-colors" data-path="filtres-&amp;-collections" href="#"><span class="material-symbols-outlined text-[24px]">tune</span><span class="font-label-md text-label-md mt-0.5">Filtres</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] px-space-xs text-on-surface-variant transition-colors" data-path="favoris-&amp;-partage" href="#"><span class="material-symbols-outlined text-[24px]">favorite</span><span class="font-label-md text-label-md mt-0.5">Favoris</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] px-space-xs transition-colors text-primary font-semibold" data-path="espace-admin" href="#"><span class="material-symbols-outlined text-[24px]">admin_panel_settings</span><span class="font-label-md text-label-md mt-0.5">Admin</span></a></div></nav></body></html>

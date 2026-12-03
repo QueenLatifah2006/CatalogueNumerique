@@ -1,0 +1,328 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Global Hardened Helpers
+    // -------------------------------------------------------------------------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'latifahdjaboume@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    // -------------------------------------------------------------------------
+    // Entity Validation Blueprints
+    // -------------------------------------------------------------------------
+    function isValidProduct(data) {
+      let requiredKeys = [
+        'id', 'ref', 'name', 'category', 'gender', 'collection',
+        'priceFcfa', 'fabrics', 'embroidery', 'fabricNote', 'description',
+        'cut', 'finishes', 'care', 'sizes', 'colors', 'images',
+        'stockStatus', 'publishStatus', 'popularityScore',
+        'ownerUid', 'createdAt', 'updatedAt'
+      ];
+      let allowedKeys = [
+        'id', 'ref', 'name', 'category', 'gender', 'collection',
+        'priceFcfa', 'fabrics', 'embroidery', 'fabricNote', 'description',
+        'cut', 'finishes', 'care', 'sizes', 'colors', 'images',
+        'stockStatus', 'publishStatus', 'popularityScore',
+        'ownerUid', 'createdAt', 'updatedAt',
+        'isFavoritePick', 'archivedAt', 'missingHint'
+      ];
+
+      return data.keys().hasAll(requiredKeys) &&
+        data.keys().hasOnly(allowedKeys) &&
+        isValidId(data.id) &&
+        isBoundedString(data.ref, 1, 40) &&
+        data.ref.matches('^[A-Z0-9_\\-]+$') &&
+        isBoundedString(data.name, 1, 140) &&
+        isBoundedString(data.category, 0, 80) &&
+        data.gender in ['Femme', 'Homme', 'Mixte'] &&
+        isBoundedString(data.collection, 0, 120) &&
+        (
+          data.priceFcfa == null ||
+          (data.priceFcfa is number && data.priceFcfa >= 0 && data.priceFcfa <= 100000000)
+        ) &&
+        data.fabrics is list &&
+        data.fabrics.size() <= 12 &&
+        (data.fabrics.size() == 0 || isBoundedString(data.fabrics[0], 1, 60)) &&
+        isBoundedString(data.embroidery, 0, 80) &&
+        isBoundedString(data.fabricNote, 0, 140) &&
+        isBoundedString(data.description, 0, 2000) &&
+        isBoundedString(data.cut, 0, 120) &&
+        isBoundedString(data.finishes, 0, 120) &&
+        isBoundedString(data.care, 0, 120) &&
+        data.sizes is list &&
+        data.sizes.size() <= 15 &&
+        (data.sizes.size() == 0 || isBoundedString(data.sizes[0], 1, 30)) &&
+        data.colors is list &&
+        data.colors.size() <= 10 &&
+        (
+          data.colors.size() == 0 ||
+          (
+            data.colors[0] is map &&
+            data.colors[0].keys().hasAll(['name', 'hex']) &&
+            data.colors[0].keys().hasOnly(['name', 'hex']) &&
+            isBoundedString(data.colors[0].name, 1, 40) &&
+            data.colors[0].hex is string &&
+            data.colors[0].hex.matches('^#[0-9a-fA-F]{6}$')
+          )
+        ) &&
+        data.images is list &&
+        data.images.size() <= 8 &&
+        (
+          data.images.size() == 0 ||
+          (
+            isBoundedString(data.images[0], 8, 2048) &&
+            data.images[0].matches('^https?://.+')
+          )
+        ) &&
+        data.stockStatus in ['available', 'low_stock', 'out_of_stock'] &&
+        data.publishStatus in ['published', 'draft', 'archived'] &&
+        (
+          data.publishStatus != 'published' ||
+          (data.images.size() >= 1 && data.category.size() >= 1 && data.name.size() >= 2)
+        ) &&
+        data.popularityScore is number &&
+        data.popularityScore >= 0 &&
+        data.popularityScore <= 1000 &&
+        isValidId(data.ownerUid) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        (!('isFavoritePick' in data) || data.isFavoritePick is bool) &&
+        (!('archivedAt' in data) || isBoundedString(data.archivedAt, 0, 60)) &&
+        (!('missingHint' in data) || isBoundedString(data.missingHint, 0, 120));
+    }
+
+    function isValidPublicSettings(data) {
+      let keys = [
+        'boutiqueName', 'city', 'countryCode', 'whatsappNumber',
+        'whatsappDisplay', 'currency', 'ownerUid', 'createdAt', 'updatedAt'
+      ];
+      return data.keys().hasAll(keys) &&
+        data.keys().hasOnly(keys) &&
+        isBoundedString(data.boutiqueName, 1, 80) &&
+        isBoundedString(data.city, 0, 80) &&
+        isBoundedString(data.countryCode, 0, 10) &&
+        isBoundedString(data.whatsappNumber, 0, 20) &&
+        isBoundedString(data.whatsappDisplay, 0, 30) &&
+        isBoundedString(data.currency, 1, 20) &&
+        isValidId(data.ownerUid) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAtelierSettings(data) {
+      let keys = [
+        'adminName', 'adminInitials', 'categories', 'fabrics',
+        'embroideries', 'sizes', 'ownerUid', 'createdAt', 'updatedAt'
+      ];
+      return data.keys().hasAll(keys) &&
+        data.keys().hasOnly(keys) &&
+        isBoundedString(data.adminName, 1, 60) &&
+        isBoundedString(data.adminInitials, 1, 4) &&
+        data.categories is list && data.categories.size() <= 60 &&
+        (data.categories.size() == 0 || isBoundedString(data.categories[0], 1, 60)) &&
+        data.fabrics is list && data.fabrics.size() <= 60 &&
+        (data.fabrics.size() == 0 || isBoundedString(data.fabrics[0], 1, 60)) &&
+        data.embroideries is list && data.embroideries.size() <= 60 &&
+        (data.embroideries.size() == 0 || isBoundedString(data.embroideries[0], 1, 60)) &&
+        data.sizes is list && data.sizes.size() <= 60 &&
+        (data.sizes.size() == 0 || isBoundedString(data.sizes[0], 1, 30)) &&
+        isValidId(data.ownerUid) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAuditEntry(data) {
+      let keys = [
+        'id', 'action', 'ref', 'actor', 'timestamp', 'detail', 'ownerUid', 'createdAt'
+      ];
+      return data.keys().hasAll(keys) &&
+        data.keys().hasOnly(keys) &&
+        isValidId(data.id) &&
+        isBoundedString(data.action, 1, 60) &&
+        isBoundedString(data.ref, 1, 40) &&
+        isBoundedString(data.actor, 1, 60) &&
+        isBoundedString(data.timestamp, 1, 30) &&
+        isBoundedString(data.detail, 1, 200) &&
+        isValidId(data.ownerUid) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      let keys = ['uid', 'email', 'role', 'createdAt'];
+      return data.keys().hasAll(keys) &&
+        data.keys().hasOnly(keys) &&
+        isValidId(data.uid) &&
+        isBoundedString(data.email, 3, 120) &&
+        data.role == 'admin' &&
+        data.createdAt is timestamp;
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection Rules
+    // -------------------------------------------------------------------------
+
+    // /products/{productId}
+    match /products/{productId} {
+      allow get: if isValidId(productId) && (
+        existing().publishStatus == 'published' || isAdmin()
+      );
+      allow list: if existing().publishStatus == 'published' || isBootstrappedAdmin();
+
+      allow create: if isVerifiedUser() &&
+        isValidId(productId) &&
+        isValidProduct(incoming()) &&
+        incoming().id == productId &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+
+      allow update: if isVerifiedUser() &&
+        isValidId(productId) &&
+        isValidProduct(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'ref', 'name', 'category', 'gender', 'collection',
+          'priceFcfa', 'fabrics', 'embroidery', 'fabricNote', 'description',
+          'cut', 'finishes', 'care', 'sizes', 'colors', 'images',
+          'stockStatus', 'publishStatus', 'popularityScore',
+          'isFavoritePick', 'archivedAt', 'missingHint', 'updatedAt'
+        ]) &&
+        isAdmin();
+
+      allow delete: if isVerifiedUser() && isValidId(productId) && isAdmin();
+    }
+
+    // /settings/public — Public boutique contact & storefront metadata
+    match /settings/public {
+      allow get: if true;
+      allow list: if false;
+
+      allow create: if isVerifiedUser() &&
+        isValidPublicSettings(incoming()) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+
+      allow update: if isVerifiedUser() &&
+        isValidPublicSettings(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'boutiqueName', 'city', 'countryCode', 'whatsappNumber',
+          'whatsappDisplay', 'currency', 'updatedAt'
+        ]) &&
+        isAdmin();
+
+      allow delete: if false;
+    }
+
+    // /settings/atelier — Private admin profile & custom taxonomy filters
+    match /settings/atelier {
+      allow get: if isVerifiedUser() && isAdmin();
+      allow list: if false;
+
+      allow create: if isVerifiedUser() &&
+        isValidAtelierSettings(incoming()) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+
+      allow update: if isVerifiedUser() &&
+        isValidAtelierSettings(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'adminName', 'adminInitials', 'categories', 'fabrics',
+          'embroideries', 'sizes', 'updatedAt'
+        ]) &&
+        isAdmin();
+
+      allow delete: if false;
+    }
+
+    // /auditLogs/{entryId} — Append-only admin audit trail
+    match /auditLogs/{entryId} {
+      allow get: if isVerifiedUser() && isValidId(entryId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+
+      allow create: if isVerifiedUser() &&
+        isValidId(entryId) &&
+        isValidAuditEntry(incoming()) &&
+        incoming().id == entryId &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        isAdmin();
+
+      allow update, delete: if false;
+    }
+
+    // /admins/{userId}
+    match /admins/{userId} {
+      allow get: if isVerifiedUser() && isValidId(userId) && (
+        request.auth.uid == userId || isAdmin()
+      );
+      allow list: if false;
+
+      allow create: if isBootstrappedAdmin() &&
+        isValidId(userId) &&
+        isValidAdminUser(incoming()) &&
+        incoming().uid == userId &&
+        incoming().createdAt == request.time;
+
+      allow update: if isBootstrappedAdmin() &&
+        isValidId(userId) &&
+        isValidAdminUser(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['email', 'role']);
+
+      allow delete: if isBootstrappedAdmin() && isValidId(userId);
+    }
+  }
+}

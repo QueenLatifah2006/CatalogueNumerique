@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-secondary-fixed-variant": "#005322", "on-error-container": "#93000a", "primary": "#9f3c16", "inverse-on-surface": "#f3f0f4", "on-surface": "#1b1b1e", "on-tertiary-fixed-variant": "#6e3900", "on-secondary-fixed": "#002109", "on-tertiary-fixed": "#2f1500", "surface-container-highest": "#e4e1e6", "outline-variant": "#dec0b7", "error-container": "#ffdad6", "on-surface-variant": "#57423b", "on-tertiary": "#ffffff", "surface-variant": "#e4e1e6", "secondary": "#006d2f", "secondary-fixed": "#66ff8e", "tertiary": "#8d4b00", "inverse-primary": "#ffb59c", "on-error": "#ffffff", "background": "#fbf8fc", "surface-tint": "#a23e18", "secondary-container": "#5dfd8a", "surface-bright": "#fbf8fc", "surface-container-low": "#f6f2f7", "on-background": "#1b1b1e", "primary-container": "#bf542c", "surface-dim": "#dcd9dd", "on-primary-container": "#fffbff", "secondary-fixed-dim": "#3de273", "on-secondary": "#ffffff", "on-primary": "#ffffff", "surface-container": "#f0edf1", "surface": "#fbf8fc", "on-primary-fixed-variant": "#822801", "error": "#ba1a1a", "on-tertiary-container": "#fffbff", "primary-fixed-dim": "#ffb59c", "surface-container-lowest": "#ffffff", "inverse-surface": "#303033", "on-primary-fixed": "#390c00", "outline": "#8a726a", "tertiary-fixed-dim": "#ffb77d", "tertiary-fixed": "#ffdcc3", "primary-fixed": "#ffdbcf", "surface-container-high": "#eae7eb", "on-secondary-container": "#007232", "tertiary-container": "#b15f00" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-md": "1rem", "space-lg": "1.5rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "space-xl": "2rem", "margin-desktop": "2rem", "margin": "1rem", "gutter": "1rem", "gutter-desktop": "1.5rem" }, "fontFamily": { "headline-xl-mobile": ["Plus Jakarta Sans"], "body-md": ["Inter"], "headline-md": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "label-sm": ["Inter"], "body-lg": ["Inter"], "currency-display": ["Plus Jakarta Sans"], "label-lg": ["Inter"], "label-md": ["Inter"], "headline-sm": ["Plus Jakarta Sans"], "body-sm": ["Inter"] }, "fontSize": { "headline-xl-mobile": ["1.75rem", { "lineHeight": "2.125rem", "letterSpacing": "-0.015em", "fontWeight": "700" }], "body-md": ["0.875rem", { "lineHeight": "1.25rem", "fontWeight": "400" }], "headline-md": ["1.25rem", { "lineHeight": "1.625rem", "fontWeight": "600" }], "headline-xl": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-lg": ["1.5rem", { "lineHeight": "1.875rem", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-sm": ["0.6875rem", { "lineHeight": "0.875rem", "letterSpacing": "0.04em", "fontWeight": "600" }], "body-lg": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "400" }], "currency-display": ["1.25rem", { "lineHeight": "1.5rem", "letterSpacing": "-0.01em", "fontWeight": "700" }], "label-lg": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "600" }], "label-md": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "600" }], "headline-sm": ["1.125rem", { "lineHeight": "1.5rem", "fontWeight": "600" }], "body-sm": ["0.75rem", { "lineHeight": "1rem", "fontWeight": "400" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="Retour" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-on-surface hover:text-primary transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[22px]">arrow_back</span></button><img alt="Maison K Boutique Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrC7oyri7mBopvWBQ2nC_zv-DRql5SdqVP3nmTZQxpSUhvyye0NAdxOgdCONHe0IzvQ-Fz3JgrDdlyfqZ1vEJVVm1LLVTOUI1NGZUyybL9gljux0L98aRg38VvZsVnlBC1fN4mWeuwR2B8Whound-nVdROwfRmN4AuhSSpKvTZEJaD3kjIvgocd8a7iAbjYofBcCu0osANxLp-YtCJPmYQ__S5BLx3QcmalccRdzsSW8"/><h1 class="font-headline-sm text-headline-sm font-semibold text-on-surface truncate">Détail Article</h1></div><div class="flex items-center gap-space-xs"><a aria-label="WhatsApp" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-[#25D366] text-white hover:opacity-90 transition-opacity" href="https://wa.me/" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[20px]">chat</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 ml-1"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full pb-28">
+<!-- Visual Showcase / Carousel Area -->
+<section class="relative w-full overflow-hidden bg-surface-container-low">
+<div class="relative w-full aspect-[4/5] max-h-[520px] overflow-hidden" id="carouselWrapper">
+<!-- Carousel Track -->
+<div class="flex w-full h-full transition-transform duration-500 ease-out" id="carouselTrack">
+<div class="w-full h-full flex-shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="High fashion photography of an African elegant woman wearing a bespoke royal embroidered floral long gown, warm terracotta tones, intricate silk and linen texture, golden soft hour studio lighting, luxury fashion editorial, photorealistic 8k detail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxqERkZpzVFWyy3_ETfDzEkOtsiZvoKKunLyyPHeGO9khxA6NDJzHgyc_oi6OWnEinNtl4sfOoFePQgBcrM6eKTUpfnBZRsysV72V4XOLmB4ap0HnFIz-oQ8DgtaMHPVmn9TngykxUqIhJs2QjFN592og88_SBAsPHrGCUYZwdSE9yMUyul-_W21C9m8DyDL-YnYSV1Js3QHVqi-B_BJIwbjXTsM022Oop3Llnbxc"/>
+</div>
+<div class="w-full h-full flex-shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="Close up detail shot of imperial floral embroidery and artisanal stitching on textured terracotta fabric, premium African couture details, natural soft luxury studio lighting, ultra high definition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWUzw9FRrfApzOIVBFC7FRhVz9EAPUxlzsBvrW6KEMUsEaRmrRnIP7tVa23vxzBF0iR-O-NbrmHduE610XOyhbJ1LjYaudqvWiAKkW18BgrWAJF7V4ywOQbjtKMQ0n4tsXS1k0Fk5dk8TTYbgGiC3cRjiCSaeMAv_nYYvY0pDbDqkqUls0dPpByo2zxBt0UVF28BfNnE66nlaNTXHAtTBBnpjP3P5Z30q72O4eT3s"/>
+</div>
+<div class="w-full h-full flex-shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="Back perspective profile of an African woman wearing flowing flared imperial terracotta floral dress, majestic drape, warm earth tones luxury atelier setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9MexEph3ma4Nx0b5g6CHo--wmJSZtOj6Njw9IXvLxxQ9HJvMcui_Nb6w3eznD9ydfk74iE_-aNU7c8dIAV2NXJPTgE8q3rhK6lHIgE8HJBeWg8Yi6yXUP3NrLwTxHerewvvEgtQH_-cQ7MMrVwpn0FSuWFk7HqkbUeJjDIKmyFECgmpmCmTCq8GcuMDHHX9L0FbhlYlx8hjg2D-0VUp0-GuHBdEtuCd31kk5jHos"/>
+</div>
+<div class="w-full h-full flex-shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="Full length runway movement shot of flowing silk and linen imperial dress, dynamic fabric swirl, warm chic African winter collection styling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8uf86Nhgln4KfNb1SR2a7A9o8VjzWYFrKiOl8SYP5FEDwFPJyhMXSedtpuDQ3syAqqpkmpsRbNMSBMwYxKRRU9lqWjq2z68o3y472SIFaw48iOX5oFdHsGnSTIrx0Gtl7VWuAp-lix6l298zk48sPhcw9mT5jpAKTr6emXxuN6nBD_YJibITJdYJ5lR1PnxGKBLOderxaVF4lP2DXf0tEQ4V57Dw2y1bqz0jbywA"/>
+</div>
+</div>
+<!-- Gradient Top Overlay for Badges -->
+<div class="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/50 via-black/15 to-transparent pointer-events-none"></div>
+<!-- Floating Badges Top Row -->
+<div class="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-auto">
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md shadow-sm">
+<span class="material-symbols-outlined text-primary text-[16px]" style="font-variation-settings: 'FILL' 1;">high_density</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold tracking-wider uppercase">HD 4K</span>
+</div>
+<button aria-label="Télécharger le visuel HD" class="w-11 h-11 rounded-full bg-white/90 backdrop-blur-md shadow-md flex items-center justify-center text-on-surface hover:text-primary active:scale-95 transition-transform" id="downloadHdBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</div>
+<!-- Floating Bottom Indicator & Controls -->
+<div class="absolute bottom-4 inset-x-4 flex items-center justify-between pointer-events-auto">
+<!-- Pagination dots & numeric counter -->
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md text-white shadow-sm">
+<div class="flex items-center gap-1.5">
+<button class="carousel-dot w-2 h-2 rounded-full bg-white transition-all" onclick="goToSlide(0)"></button>
+<button class="carousel-dot w-1.5 h-1.5 rounded-full bg-white/50 transition-all" onclick="goToSlide(1)"></button>
+<button class="carousel-dot w-1.5 h-1.5 rounded-full bg-white/50 transition-all" onclick="goToSlide(2)"></button>
+<button class="carousel-dot w-1.5 h-1.5 rounded-full bg-white/50 transition-all" onclick="goToSlide(3)"></button>
+</div>
+<span class="w-[1px] h-3 bg-white/30"></span>
+<span class="font-label-sm text-label-sm font-semibold tracking-wider text-white" id="slideCounter">1/4</span>
+</div>
+<!-- Visual zoom hint -->
+<div class="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-white flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">pinch</span>
+<span class="font-label-sm text-label-sm font-medium">Zoom tactile</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Product Core Details Card -->
+<section class="flex flex-col px-4 pt-5 pb-6 bg-surface">
+<!-- Meta & Reference Category Line -->
+<div class="flex items-center justify-between gap-2 mb-2">
+<div class="flex items-center gap-2 overflow-hidden">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-medium uppercase tracking-wider">Robes &amp; Cérémonies</span>
+<span class="text-outline-variant font-body-sm text-body-sm">•</span>
+<span class="font-label-sm text-label-sm text-tertiary font-semibold truncate">Hiver Chic 2025</span>
+</div>
+<!-- Unique Reference Badge (RG02) -->
+<span class="shrink-0 px-2 py-0.5 rounded bg-surface-container-highest font-mono font-label-md text-label-md font-bold text-primary tracking-wide">ROB-001</span>
+</div>
+<!-- Product Title -->
+<h2 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight leading-snug">Robe Fleurie Impériale</h2>
+<!-- Pricing Row with Discount Tag -->
+<!-- Stock Availability Pill -->
+<div class="flex items-center gap-2 mt-4 p-2.5 rounded-xl bg-secondary/10 shadow-sm">
+<span class="relative flex h-2.5 w-2.5 ml-1">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary"></span>
+</span>
+<span class="font-label-md text-label-md font-semibold text-secondary truncate">En stock boutique (Livraison express disponible)</span>
+</div>
+</section>
+<!-- Color Selector Module -->
+<section class="flex flex-col px-4 py-4 bg-surface-container-low shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-md text-label-md font-bold text-on-surface uppercase tracking-wider">Couleur sélectionnée</span>
+<span class="font-label-md text-label-md font-semibold text-primary" id="selectedColorLabel">Terracotta Brûlé</span>
+</div>
+<div class="flex items-center gap-4">
+<!-- Color 1: Terracotta -->
+<button class="color-option group relative w-12 h-12 rounded-full p-1 bg-surface-container-highest shadow-sm transition-transform active:scale-95" onclick="selectColor('Terracotta Brûlé', this)" type="button">
+<span class="block w-full h-full rounded-full bg-[#C85A32] shadow-inner flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[18px] drop-shadow">check</span>
+</span>
+</button>
+<!-- Color 2: Emerald Green -->
+<button class="color-option group relative w-12 h-12 rounded-full p-1 bg-transparent hover:bg-surface-container-highest transition-transform active:scale-95" onclick="selectColor('Vert Émeraude Profond', this)" type="button">
+<span class="block w-full h-full rounded-full bg-[#0F52BA] bg-opacity-0 bg-[#0c5936] shadow-inner flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[18px] opacity-0 transition-opacity drop-shadow">check</span>
+</span>
+</button>
+<!-- Color 3: Mineral Black -->
+<button class="color-option group relative w-12 h-12 rounded-full p-1 bg-transparent hover:bg-surface-container-highest transition-transform active:scale-95" onclick="selectColor('Noir Minéral', this)" type="button">
+<span class="block w-full h-full rounded-full bg-[#1C1B1F] shadow-inner flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[18px] opacity-0 transition-opacity drop-shadow">check</span>
+</span>
+</button>
+</div>
+</section>
+<!-- Size Selector Module -->
+<section class="flex flex-col px-4 py-5 bg-surface">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md font-bold text-on-surface uppercase tracking-wider">Taille</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">(Standard Francophone)</span>
+</div>
+<button class="flex items-center gap-1 text-primary hover:underline transition-all" onclick="openSizeGuide()" type="button">
+<span class="material-symbols-outlined text-[16px]">straighten</span>
+<span class="font-label-sm text-label-sm font-semibold">Guide des mensurations</span>
+</button>
+</div>
+<!-- Ergonomic 48px Buttons -->
+<div class="grid grid-cols-4 gap-2.5">
+<button class="size-btn min-h-[48px] rounded-xl bg-surface-container-high text-on-surface font-headline-sm text-headline-sm font-bold flex items-center justify-center transition-all active:scale-95" onclick="selectSize('S', this)" type="button">
+        S
+      </button>
+<button class="size-btn min-h-[48px] rounded-xl bg-primary text-on-primary shadow-md font-headline-sm text-headline-sm font-bold flex items-center justify-center transition-all active:scale-95" onclick="selectSize('M', this)" type="button">
+        M
+      </button>
+<button class="size-btn min-h-[48px] rounded-xl bg-surface-container-high text-on-surface font-headline-sm text-headline-sm font-bold flex items-center justify-center transition-all active:scale-95" onclick="selectSize('L', this)" type="button">
+        L
+      </button>
+<button class="size-btn min-h-[48px] rounded-xl bg-surface-container-high text-on-surface font-headline-sm text-headline-sm font-bold flex items-center justify-center transition-all active:scale-95" onclick="selectSize('XL', this)" type="button">
+        XL
+      </button>
+</div>
+</section>
+<!-- Artisan Model Details / Expandable Specs -->
+<section class="flex flex-col px-4 py-4 bg-surface-container-lowest shadow-sm rounded-2xl mx-3 my-2">
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">styler</span>
+      Confection &amp; Savoir-faire
+    </h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-4">
+      Sublime création mêlant la prestance des cérémonies royales et la modernité des coupes structurées. Confectionnée avec un tombé généreux pensé pour sublimer les silhouettes féminines lors des réceptions de prestige.
+    </p>
+<!-- Attribute Grid -->
+<div class="grid grid-cols-2 gap-2.5">
+<div class="p-3 rounded-xl bg-surface-container-low flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-outline font-semibold uppercase">Matière</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">Soie sauvage &amp; lin mélangé</span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-outline font-semibold uppercase">Coupe</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">Évasée majestueuse</span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-outline font-semibold uppercase">Finitions</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">Bordures faites main</span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-low flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-outline font-semibold uppercase">Entretien</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">Nettoyage à sec doux</span>
+</div>
+</div>
+</section>
+<!-- High Conversion WhatsApp Order Block -->
+<section class="flex flex-col px-4 pt-4 pb-2 bg-surface">
+<!-- WhatsApp Direct Button -->
+<a class="min-h-[52px] w-full rounded-2xl bg-[#25D366] text-white flex items-center justify-center gap-3 px-5 py-3 shadow-lg shadow-[#25D366]/25 hover:opacity-95 active:scale-[0.98] transition-all" href="https://wa.me/?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20le%20v%C3%AAtement%20Robe%20Fleurie%20Imp%C3%A9riale%2C%20r%C3%A9f%C3%A9rence%20ROB-001%2C%20couleur%20Terracotta%2C%20taille%20M.%20Est-il%20disponible%20%3F%20Lien%20%3A%20https%3A%2F%2Fmaison-k.store%2Fp%2FROB-001" id="whatsappPrimaryLink" rel="noopener noreferrer" target="_blank">
+<svg class="w-6 h-6 fill-current shrink-0" viewbox="0 0 24 24">
+<path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c.969.54 1.83.824 2.791.824h.001c3.181 0 5.768-2.586 5.768-5.766 0-3.18-2.587-5.766-5.769-5.766zm3.435 8.232c-.145.409-.844.781-1.177.828-.315.045-.717.065-2.072-.494-1.637-.676-2.697-2.342-2.778-2.451-.082-.109-.665-.884-.665-1.687 0-.802.419-1.197.568-1.359.149-.163.326-.204.435-.204.108 0 .217.001.312.006.1.005.234-.038.366.279.136.326.463 1.129.504 1.211.041.082.068.177.014.286-.054.109-.082.177-.163.272-.082.095-.172.213-.245.286-.082.082-.167.171-.072.334.095.163.424.699.91 1.132.627.558 1.155.731 1.318.813.163.082.259.068.354-.041.095-.109.408-.476.517-.639.109-.163.218-.136.367-.082.149.054.952.449 1.115.531.163.082.272.122.312.19.041.068.041.395-.104.804z"></path>
+</svg>
+<span class="font-label-lg text-label-lg font-bold tracking-wide">Commander sur WhatsApp</span>
+</a>
+<!-- Live Preview of Message string -->
+<div class="mt-3 p-3.5 rounded-xl bg-surface-container-high/70 shadow-sm flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-[#25D366]">sms</span>
+          Aperçu du message instantané
+        </span>
+<span class="font-body-sm text-body-sm text-outline">Section 5.3</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface bg-surface-container-lowest p-2.5 rounded-lg select-all font-mono leading-relaxed" id="messagePreviewText">
+        « Bonjour, je suis intéressé(e) par le vêtement Robe Fleurie Impériale, référence ROB-001, couleur Terracotta, taille M. Est-il disponible ? Lien : https://maison-k.store/p/ROB-001 »
+      </p>
+</div>
+<!-- Secondary Action Bar -->
+<div class="grid grid-cols-2 gap-3 mt-3">
+<button class="min-h-[44px] px-3 py-2.5 rounded-xl bg-surface-container-high text-on-surface hover:bg-surface-container-highest active:scale-95 transition-all flex items-center justify-center gap-2" id="downloadVisuelBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">file_download</span>
+<span class="font-label-md text-label-md font-semibold truncate">Télécharger le visuel</span>
+</button>
+<button class="min-h-[44px] px-3 py-2.5 rounded-xl bg-surface-container-high text-on-surface hover:bg-surface-container-highest active:scale-95 transition-all flex items-center justify-center gap-2" id="shareProductBtn" onclick="shareProduct()" type="button">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span class="font-label-md text-label-md font-semibold truncate" id="shareBtnLabel">Partager la fiche</span>
+</button>
+</div>
+</section>
+<!-- Reassuring Brand & Safe Transaction Footer -->
+<section class="mt-4 mx-3 mb-6 p-4 rounded-2xl bg-surface-container-low shadow-sm flex flex-col gap-3">
+<div class="flex items-start gap-3">
+<div class="w-9 h-9 rounded-full bg-secondary/15 flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+</div>
+<div class="flex flex-col">
+<h4 class="font-label-lg text-label-lg font-bold text-on-surface">Zéro transaction à risque en ligne</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          Commandez sans carte bancaire ni intermédiaire. Votre commande est vérifiée et préparée directement avec notre atelier.
+        </p>
+</div>
+</div>
+<div class="h-[1px] w-full bg-surface-container-high"></div>
+<div class="flex items-start gap-3">
+<div class="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">support_agent</span>
+</div>
+<div class="flex flex-col">
+<h4 class="font-label-lg text-label-lg font-bold text-on-surface">Conseiller dédié sur-mesure</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          Échangez immédiatement avec notre styliste WhatsApp pour valider la coupe, ajuster vos mensurations ou planifier un essayage.
+        </p>
+</div>
+</div>
+</section>
+<!-- Toast Notification System -->
+<div class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-on-surface text-surface shadow-xl text-label-sm font-label-sm font-semibold opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-2" id="toastNotification">
+<span class="material-symbols-outlined text-[16px] text-secondary-fixed">check_circle</span>
+<span id="toastMessage">Lien copié dans le presse-papier !</span>
+</div>
+<!-- Interactive Logic -->
+<script>
+    let currentSlide = 0;
+    const totalSlides = 4;
+    let selectedColor = 'Terracotta';
+    let selectedSize = 'M';
+    const productRef = 'ROB-001';
+    const productName = 'Robe Fleurie Impériale';
+    const productUrl = 'https://maison-k.store/p/ROB-001';
+
+    function updateWhatsAppMessage() {
+      const msg = `Bonjour, je suis intéressé(e) par le vêtement ${productName}, référence ${productRef}, couleur ${selectedColor}, taille ${selectedSize}. Est-il disponible ? Lien : ${productUrl}`;
+      const encoded = encodeURIComponent(msg);
+      
+      const linkEl = document.getElementById('whatsappPrimaryLink');
+      const previewEl = document.getElementById('messagePreviewText');
+      
+      if (linkEl) linkEl.href = `https://wa.me/?text=${encoded}`;
+      if (previewEl) previewEl.textContent = `« ${msg} »`;
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      const track = document.getElementById('carouselTrack');
+      const counter = document.getElementById('slideCounter');
+      const dots = document.querySelectorAll('.carousel-dot');
+
+      if (track) {
+        track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      }
+      if (counter) {
+        counter.textContent = `${currentSlide + 1}/${totalSlides}`;
+      }
+      dots.forEach((dot, idx) => {
+        if (idx === currentSlide) {
+          dot.className = 'carousel-dot w-2 h-2 rounded-full bg-white transition-all';
+        } else {
+          dot.className = 'carousel-dot w-1.5 h-1.5 rounded-full bg-white/50 transition-all';
+        }
+      });
+    }
+
+    function selectColor(colorName, btnElement) {
+      selectedColor = colorName.split(' ')[0];
+      const label = document.getElementById('selectedColorLabel');
+      if (label) label.textContent = colorName;
+
+      document.querySelectorAll('.color-option').forEach(el => {
+        el.classList.remove('bg-surface-container-highest');
+        el.classList.add('bg-transparent');
+        const check = el.querySelector('.material-symbols-outlined');
+        if (check) check.classList.add('opacity-0');
+      });
+
+      btnElement.classList.add('bg-surface-container-highest');
+      btnElement.classList.remove('bg-transparent');
+      const activeCheck = btnElement.querySelector('.material-symbols-outlined');
+      if (activeCheck) activeCheck.classList.remove('opacity-0');
+
+      updateWhatsAppMessage();
+      showToast(`Teinte choisie : ${colorName}`);
+    }
+
+    function selectSize(sizeVal, btnElement) {
+      selectedSize = sizeVal;
+      document.querySelectorAll('.size-btn').forEach(btn => {
+        btn.className = 'size-btn min-h-[48px] rounded-xl bg-surface-container-high text-on-surface font-headline-sm text-headline-sm font-bold flex items-center justify-center transition-all active:scale-95';
+      });
+
+      btnElement.className = 'size-btn min-h-[48px] rounded-xl bg-primary text-on-primary shadow-md font-headline-sm text-headline-sm font-bold flex items-center justify-center transition-all active:scale-95';
+      
+      updateWhatsAppMessage();
+      showToast(`Taille sélectionnée : ${sizeVal}`);
+    }
+
+    function openSizeGuide() {
+      showToast('Guide : S (36-38), M (40-42), L (44), XL (46-48)');
+    }
+
+    function shareProduct() {
+      const shareData = {
+        title: `${productName} | Maison K`,
+        text: `Découvrez la ${productName} (Réf. ${productRef}) chez Maison K`,
+        url: productUrl,
+      };
+
+      if (navigator.share) {
+        navigator.share(shareData).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(productUrl).then(() => {
+          showToast('Lien de la fiche copié dans le presse-papier !');
+        });
+      }
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById('toastNotification');
+      const msg = document.getElementById('toastMessage');
+      if (!toast || !msg) return;
+
+      msg.textContent = text;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2500);
+    }
+
+    document.getElementById('downloadHdBtn')?.addEventListener('click', () => {
+      showToast('Téléchargement du visuel HD 4K en cours...');
+    });
+
+    document.getElementById('downloadVisuelBtn')?.addEventListener('click', () => {
+      showToast('Enregistrement du visuel produit dans votre galerie...');
+    });
+
+    // Touch swipe support for the photo gallery
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const carouselEl = document.getElementById('carouselWrapper');
+
+    if (carouselEl) {
+      carouselEl.addEventListener('touchstart', e => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      carouselEl.addEventListener('touchend', e => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+      }, { passive: true });
+    }
+
+    function handleSwipe() {
+      const threshold = 40;
+      if (touchEndX < touchStartX - threshold && currentSlide < totalSlides - 1) {
+        goToSlide(currentSlide + 1);
+      } else if (touchEndX > touchStartX + threshold && currentSlide > 0) {
+        goToSlide(currentSlide - 1);
+      }
+    }
+  </script>
+</div></main></body></html>

@@ -1,0 +1,382 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Modele de vetement du catalogue Maison K avec statut de publication, stock, variantes et galerie d'images.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[A-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["Femme", "Homme", "Mixte"]
+        },
+        "collection": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "priceFcfa": {
+          "type": "number",
+          "description": "Prix en FCFA (null si prix sur demande)"
+        },
+        "fabrics": {
+          "type": "array",
+          "description": "Liste bornee de 12 matieres max"
+        },
+        "embroidery": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "fabricNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 140
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "cut": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "finishes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "care": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "sizes": {
+          "type": "array",
+          "description": "Liste bornee de 15 tailles max"
+        },
+        "colors": {
+          "type": "array",
+          "description": "Liste bornee de 10 couleurs max ({name, hex})"
+        },
+        "images": {
+          "type": "array",
+          "description": "Liste bornee de 8 URLs Cloudinary/HTTPS max"
+        },
+        "stockStatus": {
+          "type": "string",
+          "enum": ["available", "low_stock", "out_of_stock"]
+        },
+        "publishStatus": {
+          "type": "string",
+          "enum": ["published", "draft", "archived"]
+        },
+        "isFavoritePick": {
+          "type": "boolean"
+        },
+        "popularityScore": {
+          "type": "number"
+        },
+        "archivedAt": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "missingHint": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ref",
+        "name",
+        "category",
+        "gender",
+        "collection",
+        "priceFcfa",
+        "fabrics",
+        "embroidery",
+        "fabricNote",
+        "description",
+        "cut",
+        "finishes",
+        "care",
+        "sizes",
+        "colors",
+        "images",
+        "stockStatus",
+        "publishStatus",
+        "popularityScore",
+        "ownerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicSettings": {
+      "title": "PublicSettings",
+      "description": "Coordonnees publiques de la boutique affichees sur la vitrine et les liens WhatsApp.",
+      "type": "object",
+      "properties": {
+        "boutiqueName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "city": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "countryCode": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "whatsappDisplay": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        "currency": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "boutiqueName",
+        "city",
+        "countryCode",
+        "whatsappNumber",
+        "whatsappDisplay",
+        "currency",
+        "ownerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AtelierSettings": {
+      "title": "AtelierSettings",
+      "description": "Parametres prives de l'atelier et taxonomies de filtres personnalisees (lecture et ecriture admin uniquement).",
+      "type": "object",
+      "properties": {
+        "adminName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "adminInitials": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4
+        },
+        "categories": {
+          "type": "array",
+          "description": "Jusqu'a 60 categories enregistrees par l'administratrice"
+        },
+        "fabrics": {
+          "type": "array",
+          "description": "Jusqu'a 60 matieres enregistrees par l'administratrice"
+        },
+        "embroideries": {
+          "type": "array",
+          "description": "Jusqu'a 60 broderies enregistrees par l'administratrice"
+        },
+        "sizes": {
+          "type": "array",
+          "description": "Jusqu'a 60 tailles enregistrees par l'administratrice"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "adminName",
+        "adminInitials",
+        "categories",
+        "fabrics",
+        "embroideries",
+        "sizes",
+        "ownerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AuditEntry": {
+      "title": "AuditEntry",
+      "description": "Journal immutable des actions administrateur dans l'atelier.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "timestamp": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "action",
+        "ref",
+        "actor",
+        "timestamp",
+        "detail",
+        "ownerUid",
+        "createdAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Document d'habilitation administrateur pour Maison K.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Articles du catalogue : les visiteurs ne peuvent lire que publishStatus == 'published'; l'administratrice gere tous les statuts."
+    },
+    "/settings/public": {
+      "schema": { "$ref": "#/entities/PublicSettings" },
+      "description": "Configuration publique de la boutique (nom, ville, numero WhatsApp commercial, devise)."
+    },
+    "/settings/atelier": {
+      "schema": { "$ref": "#/entities/AtelierSettings" },
+      "description": "Configuration privee de l'atelier et listes personnalisees (categories, matieres, broderies, tailles)."
+    },
+    "/auditLogs/{entryId}": {
+      "schema": { "$ref": "#/entities/AuditEntry" },
+      "description": "Historique des actions d'administration (lecture et ajout admin uniquement, aucune modification/suppression)."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Liste des administrateurs autorises."
+    }
+  }
+}
