@@ -1000,15 +1000,15 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
               </div>
               <div className="min-w-0 flex-1">
                 <h3 className="font-display text-base font-bold text-[#1b1b1e]">
-                  Confirmer la suppression
+                  Voulez-vous supprimer ce modèle ?
                 </h3>
                 <p className="text-xs text-[#57423b] mt-1 leading-relaxed">
-                  Voulez-vous vraiment supprimer le modèle{' '}
+                  Le modèle{' '}
                   <strong className="text-[#1b1b1e]">
                     « {pendingDeleteProduct.name} »
                   </strong>{' '}
-                  (<span className="font-mono">{pendingDeleteProduct.ref}</span>) ?
-                  Cette action est définitive.
+                  (<span className="font-mono">{pendingDeleteProduct.ref}</span>){' '}
+                  sera supprimé définitivement du catalogue.
                 </p>
               </div>
             </div>
@@ -1054,10 +1054,10 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
                     setIsDeleting(false);
                   }
                 }}
-                className="min-h-[42px] px-4 rounded-xl bg-[#ba1a1a] hover:bg-[#93000a] text-white text-xs font-bold flex items-center gap-1.5 disabled:opacity-50"
+                className="min-h-[42px] px-5 rounded-xl bg-[#ba1a1a] hover:bg-[#93000a] text-white text-xs font-bold flex items-center gap-1.5 disabled:opacity-50"
               >
                 <Trash2 className="w-4 h-4" />
-                <span>{isDeleting ? 'Suppression...' : 'Oui, supprimer'}</span>
+                <span>{isDeleting ? 'Suppression...' : 'OK'}</span>
               </button>
             </div>
           </div>

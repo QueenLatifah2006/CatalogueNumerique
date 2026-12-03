@@ -228,6 +228,14 @@ export default function App() {
     }, 2400);
   }, []);
 
+  useEffect(() => {
+    if (!adminConfirmation || activeView !== 'admin') return;
+    const timer = window.setTimeout(() => {
+      setAdminConfirmation(null);
+    }, 5000);
+    return () => window.clearTimeout(timer);
+  }, [adminConfirmation, activeView]);
+
   // Listen to Firebase Auth state
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {

@@ -146,6 +146,11 @@ export const AdminArticleFormView: React.FC<AdminArticleFormViewProps> = ({
   const [uploadingCount, setUploadingCount] = useState(0);
   const [publishedSuccessProduct, setPublishedSuccessProduct] =
     useState<Product | null>(null);
+  const [pendingAddConfirm, setPendingAddConfirm] = useState<{
+    product: Product;
+    mode: 'publish' | 'draft';
+  } | null>(null);
+  const [isConfirmingAdd, setIsConfirmingAdd] = useState(false);
 
   const isRefUnique = useMemo(() => {
     const cleaned = refCode.trim().toUpperCase();
@@ -276,7 +281,11 @@ export const AdminArticleFormView: React.FC<AdminArticleFormViewProps> = ({
 
   const handleSaveDraft = async () => {
     const draftProduct = buildProductObject('draft');
-    const ok = await onSaveProduct(draftProduct, !isEditing);
+    if (!isEditing) {
+      setPendingAddConfirm({ product: draftProduct, mode: 'draft' });
+      return;
+    }
+    const ok = await onSaveProduct(draftProduct, false);
     if (ok) {
       onShowToast(`Brouillon ${draftProduct.ref} enregistré`);
       onCancel();
@@ -294,7 +303,11 @@ export const AdminArticleFormView: React.FC<AdminArticleFormViewProps> = ({
     const published = buildProductObject(
       publishStatus === 'archived' ? 'archived' : 'published'
     );
-    const ok = await onSaveProduct(published, !isEditing);
+    if (!isEditing) {
+      setPendingAddConfirm({ product: published, mode: 'publish' });
+      return;
+    }
+    const ok = await onSaveProduct(published, false);
     if (ok) {
       setPublishedSuccessProduct(published);
     }
@@ -1495,6 +1508,103 @@ export const AdminArticleFormView: React.FC<AdminArticleFormViewProps> = ({
                 className="min-h-[40px] w-full text-xs font-semibold text-[#57423b] hover:text-[#1b1b1e]"
               >
                 Retour à la gestion du catalogue
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Add Model Confirmation Modal (OK / Annuler) */}
+      {pendingAddConfirm && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1b1b1e]/50 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => {
+            if (!isConfirmingAdd) setPendingAddConfirm(null);
+          }}
+        >
+          <div
+            className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-5 flex flex-col gap-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start gap-3">
+              <div className="w-11 h-11 rounded-full bg-[#ffdbcf] text-[#9f3c16] flex items-center justify-center shrink-0">
+                <Save className="w-5 h-5" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <h3 className="font-display text-base font-bold text-[#1b1b1e]">
+                  Voulez-vous ajouter ce modèle ?
+                </h3>
+                <p className="text-xs text-[#57423b] mt-1 leading-relaxed">
+                  Confirmez l&apos;ajout du modèle{' '}
+                  <strong className="text-[#1b1b1e]">
+                    « {pendingAddConfirm.product.name} »
+                  </strong>{' '}
+                  (<span className="font-mono">{pendingAddConfirm.product.ref}</span>){' '}
+                  {pendingAddConfirm.mode === 'draft'
+                    ? 'en brouillon'
+                    : 'au catalogue'}
+                  .
+                </p>
+              </div>
+            </div>
+
+            {pendingAddConfirm.product.images[0] && (
+              <div className="flex items-center gap-3 p-3 rounded-xl bg-[#f6f2f7] border border-[#eae7eb]">
+                <div className="w-12 h-14 rounded-lg overflow-hidden bg-[#eae7eb] shrink-0">
+                  <ProductImage
+                    src={pendingAddConfirm.product.images[0]}
+                    alt={pendingAddConfirm.product.name}
+                    fallbackTitle={pendingAddConfirm.product.name}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <p className="font-display text-xs font-bold text-[#1b1b1e] truncate">
+                    {pendingAddConfirm.product.name}
+                  </p>
+                  <p className="text-[11px] text-[#57423b] truncate">
+                    {pendingAddConfirm.product.ref} ·{' '}
+                    {formatFcfa(pendingAddConfirm.product.priceFcfa)}
+                  </p>
+                </div>
+              </div>
+            )}
+
+            <div className="flex items-center justify-end gap-2.5 pt-1">
+              <button
+                type="button"
+                disabled={isConfirmingAdd}
+                onClick={() => setPendingAddConfirm(null)}
+                className="min-h-[42px] px-4 rounded-xl bg-[#eae7eb] hover:bg-[#e4e1e6] text-[#1b1b1e] text-xs font-semibold disabled:opacity-50"
+              >
+                Annuler
+              </button>
+              <button
+                type="button"
+                disabled={isConfirmingAdd}
+                onClick={async () => {
+                  const { product, mode } = pendingAddConfirm;
+                  setIsConfirmingAdd(true);
+                  try {
+                    const ok = await onSaveProduct(product, true);
+                    if (ok) {
+                      setPendingAddConfirm(null);
+                      if (mode === 'draft') {
+                        onCancel();
+                      } else {
+                        setPublishedSuccessProduct(product);
+                      }
+                    }
+                  } finally {
+                    setIsConfirmingAdd(false);
+                  }
+                }}
+                className="min-h-[42px] px-5 rounded-xl bg-[#9f3c16] hover:bg-[#bf542c] text-white text-xs font-bold flex items-center gap-1.5 disabled:opacity-50"
+              >
+                <Check className="w-4 h-4" />
+                <span>{isConfirmingAdd ? 'Ajout...' : 'OK'}</span>
               </button>
             </div>
           </div>
