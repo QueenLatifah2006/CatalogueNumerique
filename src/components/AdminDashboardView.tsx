@@ -42,6 +42,12 @@ interface AdminDashboardViewProps {
   products: Product[];
   settings: BoutiqueSettings;
   auditLog: AuditEntry[];
+  confirmationMessage?: {
+    type: 'added' | 'deleted';
+    title: string;
+    detail: string;
+  } | null;
+  onDismissConfirmation?: () => void;
   onUpdateSettings: (next: BoutiqueSettings) => void;
   onAddArticle: () => void;
   onEditArticle: (product: Product) => void;
@@ -51,7 +57,7 @@ interface AdminDashboardViewProps {
   onRestoreArchived: (productId: string) => void;
   onArchiveArticle: (productId: string) => void;
   onDuplicateArticle: (product: Product) => void;
-  onDeleteArticle: (productId: string) => void;
+  onDeleteArticle: (productId: string) => void | Promise<void>;
   onShowToast: (message: string) => void;
 }
 
@@ -59,6 +65,8 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
   products,
   settings,
   auditLog,
+  confirmationMessage,
+  onDismissConfirmation,
   onUpdateSettings,
   onAddArticle,
   onEditArticle,
@@ -78,6 +86,9 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
   const [sortOrder, setSortOrder] = useState<'desc' | 'asc'>('desc');
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const [showAuditModal, setShowAuditModal] = useState(false);
+  const [pendingDeleteProduct, setPendingDeleteProduct] =
+    useState<Product | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
   const [newTagInput, setNewTagInput] = useState<{
     categories: string;
     fabrics: string;
@@ -152,6 +163,53 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
 
   return (
     <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-4 pb-24 md:pb-12 flex flex-col gap-5">
+      {/* Confirmation Banner (Ajout / Suppression) */}
+      {confirmationMessage && (
+        <div
+          role="status"
+          aria-live="polite"
+          className={`rounded-2xl p-3.5 sm:p-4 border flex items-start justify-between gap-3 shadow-xs ${
+            confirmationMessage.type === 'deleted'
+              ? 'bg-[#fff5f5] border-[#ba1a1a]/25 text-[#1b1b1e]'
+              : 'bg-[#ecfdf3] border-[#006d2f]/25 text-[#1b1b1e]'
+          }`}
+        >
+          <div className="flex items-start gap-3 min-w-0">
+            <div
+              className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${
+                confirmationMessage.type === 'deleted'
+                  ? 'bg-[#ffdad6] text-[#ba1a1a]'
+                  : 'bg-[#5dfd8a]/35 text-[#006d2f]'
+              }`}
+            >
+              {confirmationMessage.type === 'deleted' ? (
+                <Trash2 className="w-4 h-4" />
+              ) : (
+                <CheckCircle2 className="w-4 h-4" />
+              )}
+            </div>
+            <div className="min-w-0">
+              <p className="font-display text-sm font-bold text-[#1b1b1e]">
+                {confirmationMessage.title}
+              </p>
+              <p className="text-xs text-[#57423b] mt-0.5">
+                {confirmationMessage.detail}
+              </p>
+            </div>
+          </div>
+          {onDismissConfirmation && (
+            <button
+              type="button"
+              onClick={onDismissConfirmation}
+              aria-label="Fermer la confirmation"
+              className="w-8 h-8 rounded-full bg-white/80 hover:bg-white flex items-center justify-center text-[#57423b] shrink-0"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+      )}
+
       {/* Admin Profile Header & Settings Drawer */}
       <section className="flex flex-col gap-3">
         <div className="flex items-center justify-between bg-[#f6f2f7] border border-[#eae7eb] p-3.5 sm:p-4 rounded-2xl">
@@ -699,7 +757,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
                                   type="button"
                                   onClick={() => {
                                     setOpenMenuId(null);
-                                    onDeleteArticle(item.id);
+                                    setPendingDeleteProduct(item);
                                   }}
                                   className="w-full text-left px-3 py-2 rounded-lg hover:bg-[#ffdad6]/50 flex items-center gap-2 text-[#ba1a1a]"
                                 >
@@ -777,7 +835,9 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
                       <button
                         type="button"
                         onClick={() =>
-                          item.sizes.length === 0
+                          item.images.length === 0 ||
+                          !item.category.trim() ||
+                          item.name.trim().length < 2
                             ? onEditArticle(item)
                             : onTogglePublish(item.id)
                         }
@@ -916,6 +976,89 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
                   </span>
                 </div>
               ))}
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Delete Confirmation Modal */}
+      {pendingDeleteProduct && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1b1b1e]/50 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => {
+            if (!isDeleting) setPendingDeleteProduct(null);
+          }}
+        >
+          <div
+            className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-5 flex flex-col gap-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start gap-3">
+              <div className="w-11 h-11 rounded-full bg-[#ffdad6] text-[#ba1a1a] flex items-center justify-center shrink-0">
+                <Trash2 className="w-5 h-5" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <h3 className="font-display text-base font-bold text-[#1b1b1e]">
+                  Confirmer la suppression
+                </h3>
+                <p className="text-xs text-[#57423b] mt-1 leading-relaxed">
+                  Voulez-vous vraiment supprimer le modèle{' '}
+                  <strong className="text-[#1b1b1e]">
+                    « {pendingDeleteProduct.name} »
+                  </strong>{' '}
+                  (<span className="font-mono">{pendingDeleteProduct.ref}</span>) ?
+                  Cette action est définitive.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 p-3 rounded-xl bg-[#f6f2f7] border border-[#eae7eb]">
+              <div className="w-12 h-14 rounded-lg overflow-hidden bg-[#eae7eb] shrink-0">
+                <ProductImage
+                  src={pendingDeleteProduct.images[0]}
+                  alt={pendingDeleteProduct.name}
+                  fallbackTitle={pendingDeleteProduct.name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="min-w-0">
+                <p className="font-display text-xs font-bold text-[#1b1b1e] truncate">
+                  {pendingDeleteProduct.name}
+                </p>
+                <p className="text-[11px] text-[#57423b] truncate">
+                  {pendingDeleteProduct.ref} · {formatFcfa(pendingDeleteProduct.priceFcfa)}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-end gap-2.5 pt-1">
+              <button
+                type="button"
+                disabled={isDeleting}
+                onClick={() => setPendingDeleteProduct(null)}
+                className="min-h-[42px] px-4 rounded-xl bg-[#eae7eb] hover:bg-[#e4e1e6] text-[#1b1b1e] text-xs font-semibold disabled:opacity-50"
+              >
+                Annuler
+              </button>
+              <button
+                type="button"
+                disabled={isDeleting}
+                onClick={async () => {
+                  const target = pendingDeleteProduct;
+                  setIsDeleting(true);
+                  try {
+                    await onDeleteArticle(target.id);
+                    setPendingDeleteProduct(null);
+                  } finally {
+                    setIsDeleting(false);
+                  }
+                }}
+                className="min-h-[42px] px-4 rounded-xl bg-[#ba1a1a] hover:bg-[#93000a] text-white text-xs font-bold flex items-center gap-1.5 disabled:opacity-50"
+              >
+                <Trash2 className="w-4 h-4" />
+                <span>{isDeleting ? 'Suppression...' : 'Oui, supprimer'}</span>
+              </button>
             </div>
           </div>
         </div>

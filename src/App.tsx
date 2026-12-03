@@ -203,6 +203,11 @@ export default function App() {
   const [cloudinaryConfigured, setCloudinaryConfigured] = useState(false);
 
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [adminConfirmation, setAdminConfirmation] = useState<{
+    type: 'added' | 'deleted';
+    title: string;
+    detail: string;
+  } | null>(null);
   const toastTimerRef = useRef<number | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -761,6 +766,17 @@ export default function App() {
       cleanedRef,
       `${basePayload.name} (${basePayload.publishStatus})`
     );
+
+    if (isNew) {
+      setAdminConfirmation({
+        type: 'added',
+        title: 'Modèle ajouté avec succès',
+        detail: `« ${basePayload.name} » (Réf. ${cleanedRef}) a bien été ajouté au catalogue.`,
+      });
+      showToast(`Modèle ${cleanedRef} ajouté avec succès`);
+    } else {
+      showToast(`Modèle ${cleanedRef} mis à jour`);
+    }
     return true;
   };
 
@@ -951,7 +967,12 @@ export default function App() {
         target.ref,
         `${target.name} supprimé`
       );
-      showToast(`${target.ref} supprimé`);
+      setAdminConfirmation({
+        type: 'deleted',
+        title: 'Modèle supprimé avec succès',
+        detail: `« ${target.name} » (Réf. ${target.ref}) a bien été supprimé du catalogue.`,
+      });
+      showToast(`Modèle ${target.ref} supprimé avec succès`);
     }
   };
 
@@ -1121,6 +1142,8 @@ export default function App() {
             products={products}
             settings={settings}
             auditLog={auditLog}
+            confirmationMessage={adminConfirmation}
+            onDismissConfirmation={() => setAdminConfirmation(null)}
             onUpdateSettings={handleUpdateSettings}
             onAddArticle={() => {
               setEditingProduct(null);

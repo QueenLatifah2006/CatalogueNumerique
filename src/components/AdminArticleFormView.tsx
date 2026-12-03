@@ -1394,7 +1394,9 @@ export const AdminArticleFormView: React.FC<AdminArticleFormViewProps> = ({
                 </div>
                 <div>
                   <h3 className="font-display text-base font-bold text-[#1b1b1e]">
-                    Article publié avec succès !
+                    {isEditing
+                      ? 'Modèle mis à jour avec succès !'
+                      : 'Modèle ajouté avec succès !'}
                   </h3>
                   <p className="text-xs text-[#57423b] mt-0.5">
                     <span className="font-mono font-semibold text-[#9f3c16]">
