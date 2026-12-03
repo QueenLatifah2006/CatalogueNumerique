@@ -9,10 +9,7 @@ import {
   Headphones,
   Maximize2,
   MessageCircle,
-  Ruler,
   Share2,
-  ShieldCheck,
-  Sparkles,
   X,
 } from 'lucide-react';
 import { BoutiqueSettings, Product } from '../types/catalog';
@@ -45,10 +42,6 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
 }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [selectedColorIndex, setSelectedColorIndex] = useState(0);
-  const [selectedSize, setSelectedSize] = useState<string>(
-    product.sizes[1] || product.sizes[0] || ''
-  );
-  const [showSizeGuide, setShowSizeGuide] = useState(false);
   const [showZoomModal, setShowZoomModal] = useState(false);
   const touchStartX = useRef(0);
 
@@ -60,7 +53,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
   const whatsappMessage = buildWhatsAppOrderMessage(
     product,
     activeColor?.name,
-    selectedSize || undefined,
+    undefined,
     currentImage
   );
   const whatsappUrl = buildWhatsAppUrl(settings.whatsappNumber, whatsappMessage);
@@ -317,26 +310,6 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                 {formatFcfa(product.priceFcfa)}
               </span>
             </div>
-
-            {/* Stock availability banner */}
-            <div
-              className={`mt-2 px-3.5 py-2.5 rounded-xl flex items-center gap-2.5 text-xs font-semibold ${
-                product.stockStatus === 'out_of_stock'
-                  ? 'bg-[#f0edf1] text-[#57423b]'
-                  : product.stockStatus === 'low_stock'
-                  ? 'bg-[#ffdcc3]/60 text-[#8d4b00]'
-                  : 'bg-[#006d2f]/10 text-[#006d2f]'
-              }`}
-            >
-              <ShieldCheck className="w-4 h-4 shrink-0" />
-              <span>
-                {product.stockStatus === 'out_of_stock'
-                  ? 'Actuellement épuisé — Confection sur commande possible via WhatsApp'
-                  : product.stockStatus === 'low_stock'
-                  ? 'Dernières pièces disponibles en atelier'
-                  : 'En stock boutique (Livraison express disponible)'}
-              </span>
-            </div>
           </section>
 
           {/* Color Selector */}
@@ -381,108 +354,11 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
             </section>
           )}
 
-          {/* Size Selector */}
-          <section className="py-1">
-            <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-1.5">
-                <span className="text-xs font-bold text-[#1b1b1e] uppercase tracking-wider">
-                  Taille
-                </span>
-                <span className="text-xs text-[#57423b]">
-                  (Standard Francophone)
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowSizeGuide(true)}
-                className="flex items-center gap-1 text-[#9f3c16] text-xs font-semibold hover:underline min-h-[36px] px-1"
-              >
-                <Ruler className="w-4 h-4" />
-                <span>Guide des mensurations</span>
-              </button>
-            </div>
-
-            <div className="grid grid-cols-4 gap-2.5">
-              {(product.sizes.length > 0
-                ? product.sizes
-                : ['S', 'M', 'L', 'XL']
-              ).map((size) => {
-                const active = selectedSize === size;
-                return (
-                  <button
-                    key={size}
-                    type="button"
-                    onClick={() => {
-                      setSelectedSize(size);
-                      onShowToast(`Taille sélectionnée : ${size}`);
-                    }}
-                    className={`min-h-[48px] rounded-xl font-display text-base font-bold flex items-center justify-center transition-all active:scale-95 ${
-                      active
-                        ? 'bg-[#9f3c16] text-white shadow-sm'
-                        : 'bg-[#eae7eb] text-[#1b1b1e] hover:bg-[#e4e1e6]'
-                    }`}
-                  >
-                    {size}
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* Artisan Model Details */}
-          <section className="p-4 sm:p-5 rounded-2xl bg-white border border-[#eae7eb] shadow-xs">
-            <h2 className="font-display text-base font-bold text-[#1b1b1e] mb-2.5 flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#9f3c16]" />
-              <span>Confection &amp; Savoir-faire</span>
-            </h2>
-            {product.description && (
-              <p className="text-sm text-[#57423b] leading-relaxed mb-4">
-                {product.description}
-              </p>
-            )}
-            <div className="grid grid-cols-2 gap-2.5">
-              {product.fabrics.length > 0 && (
-                <div className="p-3 rounded-xl bg-[#f6f2f7] flex flex-col gap-0.5">
-                  <span className="text-[11px] text-[#8a726a] font-semibold uppercase">
-                    Matière
-                  </span>
-                  <span className="text-xs font-bold text-[#1b1b1e]">
-                    {product.fabrics.join(' · ')}
-                  </span>
-                </div>
-              )}
-              {product.cut && (
-                <div className="p-3 rounded-xl bg-[#f6f2f7] flex flex-col gap-0.5">
-                  <span className="text-[11px] text-[#8a726a] font-semibold uppercase">
-                    Coupe
-                  </span>
-                  <span className="text-xs font-bold text-[#1b1b1e]">
-                    {product.cut}
-                  </span>
-                </div>
-              )}
-              {product.finishes && (
-                <div className="p-3 rounded-xl bg-[#f6f2f7] flex flex-col gap-0.5">
-                  <span className="text-[11px] text-[#8a726a] font-semibold uppercase">
-                    Finitions
-                  </span>
-                  <span className="text-xs font-bold text-[#1b1b1e]">
-                    {product.finishes}
-                  </span>
-                </div>
-              )}
-              {product.care && (
-                <div className="p-3 rounded-xl bg-[#f6f2f7] flex flex-col gap-0.5">
-                  <span className="text-[11px] text-[#8a726a] font-semibold uppercase">
-                    Entretien
-                  </span>
-                  <span className="text-xs font-bold text-[#1b1b1e]">
-                    {product.care}
-                  </span>
-                </div>
-              )}
-            </div>
-          </section>
+          {product.description && (
+            <p className="text-sm text-[#57423b] leading-relaxed">
+              {product.description}
+            </p>
+          )}
 
           {/* High Conversion WhatsApp Order Block */}
           <section className="flex flex-col gap-3 pt-1">
@@ -499,22 +375,6 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   : 'Commander sur WhatsApp'}
               </span>
             </a>
-
-            {/* Live Message Preview */}
-            <div className="p-3.5 rounded-xl bg-[#eae7eb]/70 flex flex-col gap-1.5">
-              <div className="flex items-center justify-between text-xs text-[#57423b]">
-                <span className="font-semibold flex items-center gap-1.5">
-                  <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
-                  Aperçu du message instantané
-                </span>
-                <span className="font-mono text-[11px] text-[#8a726a]">
-                  {product.ref}
-                </span>
-              </div>
-              <p className="text-xs text-[#1b1b1e] bg-white p-2.5 rounded-lg select-all font-mono leading-relaxed whitespace-pre-line break-all">
-                « {whatsappMessage} »
-              </p>
-            </div>
 
             {/* Secondary Action Bar */}
             <div className="grid grid-cols-3 gap-2">
@@ -545,25 +405,8 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
             </div>
           </section>
 
-          {/* Safe Transaction Footer */}
+          {/* Conseiller dédié */}
           <section className="p-4 rounded-2xl bg-[#f6f2f7] border border-[#eae7eb] flex flex-col gap-3">
-            <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-full bg-[#006d2f]/10 flex items-center justify-center text-[#006d2f] shrink-0">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="font-display text-sm font-bold text-[#1b1b1e]">
-                  Zéro transaction à risque en ligne
-                </h3>
-                <p className="text-xs text-[#57423b] leading-relaxed mt-0.5">
-                  Commandez sans carte bancaire ni intermédiaire. Votre commande
-                  est vérifiée et préparée directement avec notre atelier.
-                </p>
-              </div>
-            </div>
-
-            <div className="h-[1px] bg-[#eae7eb]" />
-
             <div className="flex items-start gap-3">
               <div className="w-9 h-9 rounded-full bg-[#9f3c16]/10 flex items-center justify-center text-[#9f3c16] shrink-0">
                 <Headphones className="w-5 h-5" />
@@ -590,8 +433,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               {formatFcfa(product.priceFcfa)}
             </span>
             <span className="text-[11px] text-[#57423b] truncate">
-              {activeColor ? `${activeColor.name} · ` : ''}
-              {selectedSize ? `T.${selectedSize}` : product.ref}
+              {activeColor ? activeColor.name : product.ref}
             </span>
           </div>
           <a
@@ -605,76 +447,6 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           </a>
         </div>
       </div>
-
-      {/* Size Guide Modal */}
-      {showSizeGuide && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1b1b1e]/50 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Guide des mensurations"
-          onClick={() => setShowSizeGuide(false)}
-        >
-          <div
-            className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-5 flex flex-col gap-4"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between">
-              <h3 className="font-display text-lg font-bold text-[#1b1b1e]">
-                Guide des mensurations
-              </h3>
-              <button
-                type="button"
-                onClick={() => setShowSizeGuide(false)}
-                aria-label="Fermer"
-                className="w-9 h-9 rounded-full bg-[#f0edf1] flex items-center justify-center text-[#1b1b1e]"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <p className="text-xs text-[#57423b]">
-              Correspondance standard francophone (mesures en centimètres) :
-            </p>
-            <div className="overflow-hidden rounded-xl border border-[#eae7eb]">
-              <table className="w-full text-left text-xs tabular-nums">
-                <thead className="bg-[#f6f2f7] text-[#57423b] font-semibold">
-                  <tr>
-                    <th className="py-2.5 px-3">Taille</th>
-                    <th className="py-2.5 px-3">Équiv. FR</th>
-                    <th className="py-2.5 px-3">Poitrine</th>
-                    <th className="py-2.5 px-3">Hanches</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#eae7eb]">
-                  {[
-                    ['S', '36 - 38', '84 - 88 cm', '90 - 94 cm'],
-                    ['M', '40 - 42', '92 - 96 cm', '98 - 102 cm'],
-                    ['L', '44', '100 - 104 cm', '106 - 110 cm'],
-                    ['XL', '46 - 48', '108 - 114 cm', '114 - 120 cm'],
-                    ['XXL', '50 - 52', '116 - 122 cm', '122 - 128 cm'],
-                  ].map((row) => (
-                    <tr key={row[0]} className="bg-white">
-                      <td className="py-2.5 px-3 font-bold text-[#9f3c16]">
-                        {row[0]}
-                      </td>
-                      <td className="py-2.5 px-3 text-[#1b1b1e]">{row[1]}</td>
-                      <td className="py-2.5 px-3 text-[#57423b]">{row[2]}</td>
-                      <td className="py-2.5 px-3 text-[#57423b]">{row[3]}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <button
-              type="button"
-              onClick={() => setShowSizeGuide(false)}
-              className="min-h-[44px] w-full rounded-xl bg-[#9f3c16] text-white font-display text-sm font-bold"
-            >
-              Compris
-            </button>
-          </div>
-        </div>
-      )}
 
       {/* HD Zoom Lightbox Modal */}
       {showZoomModal && (

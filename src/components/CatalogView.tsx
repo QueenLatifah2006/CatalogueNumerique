@@ -296,10 +296,10 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#66ff8e]" />
                   {settings.city
-                    ? `Boutique Vérifiée · ${settings.city}${
+                    ? `Localisée à ${settings.city}${
                         settings.countryCode ? ` (${settings.countryCode})` : ''
                       }`
-                    : 'Boutique Vérifiée'}
+                    : 'Localisée à Yaoundé'}
                 </span>
               </div>
 
@@ -308,8 +308,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               </h1>
 
               <p className="text-sm sm:text-base text-white/90 max-w-xl leading-relaxed">
-                Haute confection contemporaine &amp; étoffes nobles. Vente directe
-                sans intermédiaire.
+                Haute couture sénégalaise.
               </p>
             </div>
 
@@ -765,13 +764,16 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               WhatsApp direct
             </span>
             <span aria-hidden="true">·</span>
-            
+            <span className="flex items-center gap-1.5">
+              <Truck className="w-4 h-4 text-[#9f3c16]" />
+              Livraison CEMAC &amp; UEMOA
+            </span>
           </div>
 
           <p className="text-xs sm:text-sm text-[#57423b] leading-relaxed max-w-2xl">
             Catalogue numérique direct boutique · Commandes, conseils
-            personnalisés·
-            
+            personnalisés et réservations d’essayages via WhatsApp officiel ·
+            Paiement sécurisé à la livraison ou Mobile Money (Orange / MTN).
           </p>
 
           <a
