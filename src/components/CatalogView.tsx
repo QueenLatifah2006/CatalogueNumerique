@@ -763,19 +763,13 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
               <MessageCircle className="w-4 h-4 text-[#25D366]" />
               WhatsApp direct
             </span>
-            <span aria-hidden="true">·</span>
-            <span className="flex items-center gap-1.5">
-              <Truck className="w-4 h-4 text-[#9f3c16]" />
-              Livraison CEMAC &amp; UEMOA
-            </span>
+            
           </div>
 
           <p className="text-xs sm:text-sm text-[#57423b] leading-relaxed max-w-2xl">
-            Catalogue numérique direct boutique · Commandes, conseils
-            personnalisés et réservations d’essayages via WhatsApp officiel ·
-            Paiement sécurisé à la livraison ou Mobile Money (Orange / MTN).
+            Catalogue numérique direct boutique · Commandes
+            personnalisés
           </p>
-
           <a
             href={stylistWhatsAppUrl}
             target="_blank"
